@@ -13,3 +13,11 @@ const resultsSection = document.getElementById('resultsSection');
 const vehicleTitle = document.getElementById('vehicleTitle');
 const vehicleMeta = document.getElementById('vehicleMeta');
 const partsTableBody = document.getElementById('partsTableBody');
+
+document.addEventListener('DOMContentLoaded', loadMakes);
+
+async function fetchJSON(params) {
+    const query = new URLSearchParams(params).toString();
+    const res = await fetch(`${API_URL}?${query}`);
+    return res.json();
+}
