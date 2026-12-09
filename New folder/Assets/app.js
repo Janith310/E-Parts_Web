@@ -21,3 +21,31 @@ async function fetchJSON(params) {
     const res = await fetch(`${API_URL}?${query}`);
     return res.json();
 }
+
+chassisInput.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    const q = chassisInput.value.trim();
+
+    if (q.length < 2) {
+        autocompleteList.classList.add('hidden');
+        return;
+    }
+
+    debounceTimer = setTimeout(async () => {
+        const res = await fetchJSON({ action: 'autocomplete', q });
+        if (res.status !== 'success' || res.data.length === 0) {
+            autocompleteList.innerHTML = `<div class="autocomplete-item"><span>No matching chassis code found</span></div>`;
+            autocompleteList.classList.remove('hidden');
+            return;
+        }
+
+        autocompleteList.innerHTML = res.data.map(v => `
+            <div class="autocomplete-item" data-id="${v.id}">
+                <div>
+                    <strong>${v.chassis_code}</strong> — ${v.make} ${v.model}
+                </div>
+                <span>Engine: ${v.engine_code || 'N/A'} (${v.year_from}–${v.year_to})</span>
+            </div>
+        `).join('');
+
+        autocompleteList.classList.remove('hidden');
