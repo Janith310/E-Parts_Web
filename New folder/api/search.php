@@ -68,7 +68,7 @@ try{
                 http_response_code(400);
                 echo json_encode(['status' => 'error', 'message' => 'Valid vehicle_id is required']);
                 break;
-            }
+            } 
 
             $vStmt = $pdo->prepare("SELECT * FROM vehicles WHERE id = :id");
             $vStmt->execute([':id' => $vehicleId]);
