@@ -49,3 +49,15 @@ chassisInput.addEventListener('input', () => {
         `).join('');
 
         autocompleteList.classList.remove('hidden');
+
+        autocompleteList.querySelectorAll('.autocomplete-item[data-id]').forEach(item=>{
+            item.addEventListener('click', ()=>{
+                const vehicleId=item.getAttribute('data-id');
+                autocompleteList.classList.add('hidden');
+                chassisInput.value=item.querySelector('strong').textContent;
+                categorySelect.value='All';
+                loadPartsForVehicle(vehicleId);
+            });
+        });
+    },200);
+});
