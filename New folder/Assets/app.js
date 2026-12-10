@@ -145,3 +145,28 @@ async function loadPartsForVehicle(vehicleId, category = 'All') {
                 </td>
             </tr>
         `;
+        } else {
+        partsTableBody.innerHTML = res.parts.map(part => {
+            const qty = parseInt(part.stock_qty, 10);
+            let stockBadge = `<span class="stock-pill stock-in">In Stock (${qty})</span>`;
+            if (qty === 0) stockBadge = `<span class="stock-pill stock-out">Out of Stock</span>`;
+            else if (qty <= 5) stockBadge = `<span class="stock-pill stock-low">Low Stock (${qty})</span>`;
+
+            const formattedPrice = Number(part.price).toLocaleString('en-LK', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            return `
+                <tr>
+                    <td><span class="part-code">${part.part_number}</span></td>
+                    <td><strong>${part.name}</strong></td>
+                    <td>${part.category}</td>
+                    <td>${part.brand}</td>
+                    <td>${part.fitment_notes || '—'}</td>
+                    <td>${stockBadge}</td>
+                    <td class="text-right price-cell">${formattedPrice}</td>
+                </tr>
+            `;
+        }).join('');
+    }
