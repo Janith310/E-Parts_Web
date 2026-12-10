@@ -127,3 +127,21 @@ categorySelect.addEventListener('change', ()=>{
         loadPartsForVehicle(activeVehicleId, categorySelect.value);
     }
 });
+async function loadPartsForVehicle(vehicleId, category = 'All') {
+    activeVehicleId = vehicleId;
+    const res = await fetchJSON({ action: 'parts', vehicle_id: vehicleId, category });
+
+    if (res.status !== 'success') return;
+
+    const v = res.vehicle;
+    vehicleTitle.textContent = `${v.make} ${v.model} — Chassis ${v.chassis_code}`;
+    vehicleMeta.textContent = `Engine Code: ${v.engine_code || 'N/A'}  •  Production Years: ${v.year_from} – ${v.year_to}`;
+
+    if (res.parts.length === 0) {
+        partsTableBody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center; padding:28px; color:#64748b;">
+                    No parts listed in this category for <strong>${v.chassis_code}</strong>.
+                </td>
+            </tr>
+        `;
