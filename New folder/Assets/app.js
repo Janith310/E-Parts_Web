@@ -94,3 +94,30 @@ makeSelect.addEventListener('change',async()=>{
         modelSelect.disabled = false;
     }
 });
+
+modelSelect.addEventListener('change', async () => {
+    const make = makeSelect.value;
+    const model = modelSelect.value;
+    chassisSelect.innerHTML = '<option value="">Select Chassis</option>';
+    chassisSelect.disabled = true;
+
+    if (!model) return;
+
+    const res = await fetchJSON({ action: 'chassis', make, model });
+    if (res.status === 'success') {
+        res.data.forEach(v => {
+            const label = `${v.chassis_code} (${v.engine_code || 'Any'} | ${v.year_from}–${v.year_to})`;
+            chassisSelect.insertAdjacentHTML('beforeend', `<option value="${v.id}">${label}</option>`);
+        });
+        chassisSelect.disabled = false;
+    }
+});
+
+chassisSelect.addEventListener('change', () => {
+    const vehicleId = chassisSelect.value;
+    if (vehicleId) {
+        chassisInput.value = '';
+        categorySelect.value = 'All';
+        loadPartsForVehicle(vehicleId);
+    }
+});
