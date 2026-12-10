@@ -121,3 +121,9 @@ chassisSelect.addEventListener('change', () => {
         loadPartsForVehicle(vehicleId);
     }
 });
+
+categorySelect.addEventListener('change', ()=>{
+    if (activeVehicleId){
+        loadPartsForVehicle(activeVehicleId, categorySelect.value);
+    }
+});
