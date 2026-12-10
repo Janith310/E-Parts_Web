@@ -76,3 +76,48 @@ async function loadMakes(){
         });
     }
 }
+
+makeSelect.addEventListener('change',async()=>{
+    const make=makeSelect.value;
+    modelSelect.innerHTML = '<option value="">Select Model</option>';
+    chassisSelect.innerHTML = '<option value="">Select Chassis</option>';
+    modelSelect.disabled = true;
+    chassisSelect.disabled = true;
+
+    if (!make) return;
+
+    const res = await fetchJSON({ action: 'models', make });
+    if (res.status === 'success') {
+        res.data.forEach(model => {
+            modelSelect.insertAdjacentHTML('beforeend', `<option value="${model}">${model}</option>`);
+        });
+        modelSelect.disabled = false;
+    }
+});
+
+modelSelect.addEventListener('change', async () => {
+    const make = makeSelect.value;
+    const model = modelSelect.value;
+    chassisSelect.innerHTML = '<option value="">Select Chassis</option>';
+    chassisSelect.disabled = true;
+
+    if (!model) return;
+
+    const res = await fetchJSON({ action: 'chassis', make, model });
+    if (res.status === 'success') {
+        res.data.forEach(v => {
+            const label = `${v.chassis_code} (${v.engine_code || 'Any'} | ${v.year_from}–${v.year_to})`;
+            chassisSelect.insertAdjacentHTML('beforeend', `<option value="${v.id}">${label}</option>`);
+        });
+        chassisSelect.disabled = false;
+    }
+});
+
+chassisSelect.addEventListener('change', () => {
+    const vehicleId = chassisSelect.value;
+    if (vehicleId) {
+        chassisInput.value = '';
+        categorySelect.value = 'All';
+        loadPartsForVehicle(vehicleId);
+    }
+});
