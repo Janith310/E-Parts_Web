@@ -67,3 +67,12 @@ document.addEventListener('click',(e)=>{
         autocompleteList.classList.add('hidden');
     }
 })
+
+async function loadMakes(){
+    const res=await fetchJSON({action:'makes'});
+    if (res.status==='success'){
+        res.data.forEach(make=>{
+            makeSelect.insertAdjacentHTML('beforeend', '<option value="${make}">${make}</option>');
+        });
+    }
+}
