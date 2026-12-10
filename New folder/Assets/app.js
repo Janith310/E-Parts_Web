@@ -170,3 +170,6 @@ async function loadPartsForVehicle(vehicleId, category = 'All') {
             `;
         }).join('');
     }
+
+    resultSection.classList.remove('hidden');
+}
