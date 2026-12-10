@@ -61,3 +61,9 @@ chassisInput.addEventListener('input', () => {
         });
     },200);
 });
+
+document.addEventListener('click',(e)=>{
+    if (!e.target.closest('.autocompete-wrapper')){
+        autocompleteList.classList.add('hidden');
+    }
+})
