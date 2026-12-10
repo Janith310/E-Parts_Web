@@ -76,3 +76,21 @@ async function loadMakes(){
         });
     }
 }
+
+makeSelect.addEventListener('change',async()=>{
+    const make=makeSelect.value;
+    modelSelect.innerHTML = '<option value="">Select Model</option>';
+    chassisSelect.innerHTML = '<option value="">Select Chassis</option>';
+    modelSelect.disabled = true;
+    chassisSelect.disabled = true;
+
+    if (!make) return;
+
+    const res = await fetchJSON({ action: 'models', make });
+    if (res.status === 'success') {
+        res.data.forEach(model => {
+            modelSelect.insertAdjacentHTML('beforeend', `<option value="${model}">${model}</option>`);
+        });
+        modelSelect.disabled = false;
+    }
+});
