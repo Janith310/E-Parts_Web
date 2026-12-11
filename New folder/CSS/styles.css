@@ -213,3 +213,26 @@ select:disabled{background:#f8fafc; color:#94a3b8; cursor:not-allowed;}
 }
 .parts-table tr:last-child td { border-bottom: none; }
 .parts-table tr:hover { background: #f8fafc; }
+
+.part-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    color: var(--primary);
+    background: #f1f5f9;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+
+.stock-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.stock-in { background: var(--success-bg); color: var(--success-text); }
+.stock-low { background: var(--warn-bg); color: var(--warn-text); }
+.stock-out { background: var(--danger-bg); color: var(--danger-text); }
+
+.text-right { text-align: right; }
+.price-cell { font-weight: 700; color: var(--primary); }
