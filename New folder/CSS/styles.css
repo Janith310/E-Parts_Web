@@ -154,3 +154,7 @@ select:disabled{background:#f8fafc; color:#94a3b8; cursor:not-allowed;}
 .autocomplete-item:hover{background:#eff6ff}
 .autocomplete-item strong{color:var(--accent);}
 .autocomplete-item span{font-size:0.82rem; color:var(--muted);}
+
+.hidden{display:none !important;}
+
+.result-section{margin-top:24px; margin-bottom:48px;}
