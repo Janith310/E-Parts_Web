@@ -158,3 +158,40 @@ select:disabled{background:#f8fafc; color:#94a3b8; cursor:not-allowed;}
 .hidden{display:none !important;}
 
 .result-section{margin-top:24px; margin-bottom:48px;}
+
+.vehicle-banner {
+    background: var(--primary);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.badge-verified {
+    display: inline-block;
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.vehicle-banner h2 { font-size: 1.35rem; }
+.vehicle-banner p { color: #cbd5e1; font-size: 0.9rem; margin-top: 2px; }
+
+.category-filter { min-width: 200px; }
+.category-filter label { display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 4px; }
+
+.table-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    overflow-x: auto;
+}
